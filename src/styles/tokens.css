@@ -1,0 +1,106 @@
+:root {
+  /* Core Surfaces & Text (Notion Light) */
+  --bg-canvas: #FFFFFF;
+  --bg-sidebar: #F6F5F1;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #ECEBE7;
+  --bg-subtle: #F0EFEA;
+  --border-hairline: #D8D6D0;
+  --text-primary: #262522;
+  --text-secondary: #52504B;
+  --text-muted: #6C6A64;
+  --accent-blue: #2383E2;
+
+  /* 9 Semantic Pastel Colors (Notion Light) */
+  --color-gray-text: #5C5A54;
+  --color-gray-tag-bg: #EBECED;
+  --color-gray-surface-bg: #F1F1EF;
+
+  --color-brown-text: #64473A;
+  --color-brown-tag-bg: #E9E5E3;
+  --color-brown-surface-bg: #F3EEEE;
+
+  --color-orange-text: #D9730D;
+  --color-orange-tag-bg: #FAEBDD;
+  --color-orange-surface-bg: #F8ECDF;
+
+  --color-yellow-text: #8D6800;
+  --color-yellow-tag-bg: #FBF3DB;
+  --color-yellow-surface-bg: #FAF3DD;
+
+  --color-green-text: #0F7B6C;
+  --color-green-tag-bg: #DDEDEA;
+  --color-green-surface-bg: #EEF3ED;
+
+  --color-blue-text: #0B6E99;
+  --color-blue-tag-bg: #DDEBF1;
+  --color-blue-surface-bg: #E9F3F7;
+
+  --color-purple-text: #6940A5;
+  --color-purple-tag-bg: #EAE4F2;
+  --color-purple-surface-bg: #F6F3F8;
+
+  --color-pink-text: #AD1A72;
+  --color-pink-tag-bg: #F4DFEB;
+  --color-pink-surface-bg: #F9F2F5;
+
+  --color-red-text: #E03E3E;
+  --color-red-tag-bg: #FBE4E4;
+  --color-red-surface-bg: #FAECEC;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  /* Core Surfaces & Text (Notion Dark) */
+  --bg-canvas: #191919;
+  --bg-sidebar: #202020;
+  --bg-elevated: #252525;
+  --bg-hover: #2F2F2F;
+  --bg-subtle: #2A2A2A;
+  --border-hairline: #373737;
+  --text-primary: #E6E6E6;
+  --text-secondary: #9B9B9B;
+  --text-muted: #6F6F6F;
+  --accent-blue: #2383E2;
+
+  /* 9 Semantic Pastel Colors (Notion Dark) */
+  --color-gray-text: #9B9B9B;
+  --color-gray-tag-bg: #454B4E;
+  --color-gray-surface-bg: #252525;
+
+  --color-brown-text: #A27763;
+  --color-brown-tag-bg: #2E2724;
+  --color-brown-surface-bg: #2E2724;
+
+  --color-orange-text: #CB7B37;
+  --color-orange-tag-bg: #36291F;
+  --color-orange-surface-bg: #36291F;
+
+  --color-yellow-text: #C19138;
+  --color-yellow-tag-bg: #372E20;
+  --color-yellow-surface-bg: #372E20;
+
+  --color-green-text: #4F9768;
+  --color-green-tag-bg: #242B26;
+  --color-green-surface-bg: #242B26;
+
+  --color-blue-text: #447ACB;
+  --color-blue-tag-bg: #1F282D;
+  --color-blue-surface-bg: #1F282D;
+
+  --color-purple-text: #865DBB;
+  --color-purple-tag-bg: #2A2430;
+  --color-purple-surface-bg: #2A2430;
+
+  --color-pink-text: #BA4A78;
+  --color-pink-tag-bg: #2E2328;
+  --color-pink-surface-bg: #2E2328;
+
+  --color-red-text: #BE524B;
+  --color-red-tag-bg: #332523;
+  --color-red-surface-bg: #332523;
+}

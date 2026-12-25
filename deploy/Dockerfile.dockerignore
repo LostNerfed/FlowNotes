@@ -1,0 +1,13 @@
+**
+!server/
+!server/Cargo.toml
+!server/Cargo.lock
+!server/src/
+!server/src/**
+!server/migrations/
+!server/migrations/**
+!crates/
+!crates/sync-protocol/
+!crates/sync-protocol/Cargo.toml
+!crates/sync-protocol/src/
+!crates/sync-protocol/src/**

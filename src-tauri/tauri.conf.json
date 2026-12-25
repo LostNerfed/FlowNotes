@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FlowNotes",
+  "version": "0.3.3",
+  "identifier": "com.flownotes.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "FlowNotes",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 640,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost;",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "macOS": {
+      "dmg": {
+        "background": "installer/macos-background.png",
+        "windowSize": { "width": 640, "height": 380 },
+        "appPosition": { "x": 180, "y": 192 },
+        "applicationFolderPosition": { "x": 460, "y": 192 }
+      }
+    },
+    "windows": {
+      "nsis": {
+        "languages": ["Spanish", "English"]
+      }
+    },
+    "icon": [
+      "icons/brand/32x32.png",
+      "icons/brand/128x128.png",
+      "icons/brand/128x128@2x.png",
+      "icons/brand/icon.icns",
+      "icons/brand/icon.ico"
+    ]
+  }
+}
