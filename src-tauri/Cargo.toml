@@ -1,0 +1,54 @@
+[package]
+name = "flownotes"
+version = "0.3.2"
+description = "FlowNotes — Local-first Notion-style workspace"
+authors = ["FlowNotes"]
+edition = "2021"
+
+[lib]
+name = "flownotes_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tokio = { version = "1", features = ["rt", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+rusqlite = { version = "0.32", features = ["bundled"] }
+ulid = "1"
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+notify = "6"
+notify-debouncer-mini = "0.4"
+zip = "2"
+walkdir = "2"
+thiserror = "2"
+regex = "1"
+icalendar = { version = "0.17", features = ["parser", "chrono-tz"] }
+rrule = "0.14"
+chrono-tz = "0.10"
+iana-time-zone = "0.1"
+sync-protocol = { path = "../crates/sync-protocol" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+zeroize = "1"
+unicode-normalization = "0.1"
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["windows-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["sync-secret-service", "crypto-rust"] }
+
+[dev-dependencies]
+flownotes-sync = { path = "../server" }
+axum = "0.8"

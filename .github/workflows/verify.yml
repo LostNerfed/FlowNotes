@@ -1,0 +1,36 @@
+name: Verify FlowNotes
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: rustup update stable
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - run: cargo check --locked --manifest-path src-tauri/Cargo.toml
+
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable
+      - run: cargo test --locked --manifest-path crates/sync-protocol/Cargo.toml
+      - run: cargo test --locked --manifest-path server/Cargo.toml
+      - run: bash tests/self-hosted/restore-smoke.sh
+      - run: FLOWNOTES_DOMAIN=sync.example.test docker compose -f deploy/compose.yml config -q
+      - run: FLOWNOTES_DOMAIN=sync.example.test docker compose -f deploy/compose.yml -f deploy/compose.funnel.yml config -q
+      - run: bash tests/self-hosted/compose-smoke.sh

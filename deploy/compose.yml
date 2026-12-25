@@ -1,0 +1,49 @@
+services:
+  sync:
+    image: "${FLOWNOTES_SYNC_IMAGE:-ghcr.io/lostnerfed/flownotes-sync:latest}"
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m"]
+    environment:
+      FLOWNOTES_DATA_DIR: /data
+      FLOWNOTES_LISTEN: 0.0.0.0:8080
+      FLOWNOTES_QUOTA_BYTES: "${FLOWNOTES_QUOTA_BYTES:-10737418240}"
+    volumes:
+      - sync-data:/data
+    expose: ["8080"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "flownotes-sync", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+  proxy:
+    image: "${CADDY_IMAGE:-caddy:2.10.2-alpine}"
+    restart: unless-stopped
+    environment:
+      FLOWNOTES_DOMAIN: "${FLOWNOTES_DOMAIN:?Define un dominio HTTPS}"
+    ports: ["80:80", "443:443"]
+    mem_limit: 128m
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      sync:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+volumes:
+  sync-data: {}
+  caddy-data: {}
+  caddy-config: {}

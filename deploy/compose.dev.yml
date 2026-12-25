@@ -1,0 +1,26 @@
+services:
+  sync:
+    image: flownotes-sync:dev
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m"]
+    environment:
+      FLOWNOTES_DATA_DIR: /data
+      FLOWNOTES_LISTEN: 0.0.0.0:8080
+    volumes:
+      - sync-data:/data
+    ports:
+      - "127.0.0.1:${FLOWNOTES_DEV_PORT:-18080}:8080"
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "flownotes-sync", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  sync-data: {}

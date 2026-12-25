@@ -1,0 +1,367 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.flownotes-prose {
+  outline: none;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  min-height: 280px;
+}
+
+.flownotes-prose > * + * {
+  margin-top: 0.45em;
+}
+
+.flownotes-prose p.is-editor-empty:first-child::before,
+.flownotes-prose p.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.flownotes-prose h1 {
+  margin-top: 1.25em;
+  margin-bottom: 0.35em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.flownotes-prose h2 {
+  margin-top: 1.1em;
+  margin-bottom: 0.3em;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.flownotes-prose h3 {
+  margin-top: 0.95em;
+  margin-bottom: 0.25em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.flownotes-prose ul:not([data-type="taskList"]) {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.flownotes-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.flownotes-prose li {
+  margin: 0.15em 0;
+}
+
+.flownotes-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.flownotes-prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.flownotes-prose ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 1.65em;
+  margin-top: 0;
+  user-select: none;
+}
+
+.flownotes-prose ul[data-type="taskList"] li > label input[type="checkbox"] {
+
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.flownotes-prose ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.flownotes-prose ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.flownotes-prose blockquote {
+  border-left: 3px solid var(--text-primary);
+  padding-left: 0.95rem;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.flownotes-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 1.15rem 0;
+}
+
+.flownotes-prose code:not(pre code) {
+  border-radius: 4px;
+  background-color: var(--bg-subtle);
+  color: var(--color-red-text);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.35em;
+}
+
+.flownotes-prose pre {
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+}
+
+.flownotes-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.flownotes-prose pre .hljs-comment,
+.flownotes-prose pre .hljs-quote {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.flownotes-prose pre .hljs-keyword,
+.flownotes-prose pre .hljs-selector-tag,
+.flownotes-prose pre .hljs-subst {
+  color: var(--color-purple-text);
+}
+
+.flownotes-prose pre .hljs-string,
+.flownotes-prose pre .hljs-doctag,
+.flownotes-prose pre .hljs-regexp {
+  color: var(--color-green-text);
+}
+
+.flownotes-prose pre .hljs-number,
+.flownotes-prose pre .hljs-literal,
+.flownotes-prose pre .hljs-variable,
+.flownotes-prose pre .hljs-template-variable {
+  color: var(--color-orange-text);
+}
+
+.flownotes-prose pre .hljs-title,
+.flownotes-prose pre .hljs-section,
+.flownotes-prose pre .hljs-built_in,
+.flownotes-prose pre .hljs-name {
+  color: var(--color-blue-text);
+}
+
+.flownotes-prose a {
+  color: var(--color-blue-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.flownotes-prose mark {
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+  color: inherit;
+  background-color: var(--color-yellow-tag-bg);
+}
+
+.flownotes-prose .ProseMirror-selectednode {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.flownotes-prose .fn-wikilink {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 0 0.25em;
+  color: var(--color-blue-text);
+  background-color: var(--color-blue-surface-bg);
+  font-weight: 500;
+}
+
+@layer base {
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    border: 1.5px solid var(--checkbox-color, var(--text-muted));
+    border-radius: 3.5px;
+    cursor: pointer;
+  }
+  input[type="checkbox"]:checked {
+    border-color: var(--checkbox-color, var(--accent-blue));
+    background-color: var(--checkbox-color, var(--accent-blue));
+  }
+  input[type="checkbox"]:checked::after {
+    content: "";
+    width: 0.3em;
+    height: 0.6em;
+    border: solid white;
+    border-width: 0 1.7px 1.7px 0;
+    transform: translateY(-8%) rotate(45deg);
+  }
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+  input[type="checkbox"]:disabled { opacity: 0.55; }
+}
+
+.flow-tablist [aria-selected="false"]:not(:hover) + [aria-selected="false"]:not(:hover)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 14px;
+  width: 1px;
+  background: var(--border-hairline);
+}
+
+.task-field {
+  min-width: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  background: var(--bg-canvas);
+  padding: 4px 7px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.tasks-workspace { container-type: inline-size; }
+.tasks-sidebar { width: 220px; }
+.task-section {
+  padding: 14px 8px 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.task-nav, .task-control, .task-meta, .task-actions, .task-actions button {
+  display: inline-flex;
+  align-items: center;
+}
+.task-nav {
+  width: 100%;
+  gap: 7px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  color: var(--text-secondary);
+}
+.task-nav:hover, .task-nav[aria-current="page"], .task-nav[aria-pressed="true"],
+.task-control:hover, .task-actions button:hover { background: var(--bg-hover); color: var(--text-primary); }
+.task-nav[aria-current="page"] { font-weight: 600; }
+.task-control { gap: 4px; border-radius: 5px; padding: 4px 6px; font-size: 12px; color: var(--text-secondary); }
+.task-control select { max-width: 100%; }
+.task-capture {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 16px 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  background: var(--bg-canvas);
+}
+.task-capture:focus-within { border-color: var(--accent-blue); }
+.task-capture.is-compact { margin: 0; }
+.task-row { padding: 10px 6px; border-bottom: 1px solid var(--border-hairline); cursor: pointer; }
+.task-row:hover { background: var(--bg-subtle); }
+.task-card { padding: 9px; border: 0; border-radius: 6px; }
+.task-completing, .task-row.task-completing { background-color: var(--color-green-surface-bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .task-completing {
+    animation: task-completion 950ms ease-out both;
+  }
+  @keyframes task-completion {
+    0% { background-color: transparent; }
+    20%, 70% { background-color: var(--color-green-surface-bg); }
+    100% { opacity: 0.52; }
+  }
+}
+.task-meta { gap: 3px; }
+.task-actions { opacity: 0; color: var(--text-muted); }
+.task-actions button { padding: 4px; border-radius: 4px; }
+.task-row:hover .task-actions, .task-row:focus-within .task-actions { opacity: 1; }
+@container (max-width: 800px) {
+  .tasks-sidebar { width: 174px; }
+  .task-group-label { display: none; }
+}
+@container (max-width: 540px) {
+  .tasks-sidebar { position: absolute; inset: 0 auto 0 0; z-index: 5; box-shadow: 2px 0 8px var(--border-hairline); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .onboarding-arrival {
+    animation: onboarding-arrival 280ms cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .onboarding-arrival .onboarding-brand-bar {
+    animation: onboarding-brand-bar 470ms cubic-bezier(.2, .85, .25, 1) both;
+  }
+
+  .onboarding-brand-bar-1 { animation-delay: 75ms; }
+  .onboarding-brand-bar-2 { animation-delay: 150ms; }
+}
+
+.onboarding-brand-bar-0 { clip-path: inset(12% 0 63%); }
+.onboarding-brand-bar-1 { clip-path: inset(38% 0 36%); }
+.onboarding-brand-bar-2 { clip-path: inset(64% 0 12%); }
+
+@keyframes onboarding-arrival {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes onboarding-brand-bar {
+  from { opacity: 0; transform: translateX(-9px); }
+  to { opacity: 1; transform: translateX(0); }
+}
